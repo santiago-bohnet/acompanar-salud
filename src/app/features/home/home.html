@@ -60,9 +60,9 @@
 <section class="section training" id="capacitaciones" aria-labelledby="training-title">
     <div class="section__head"><p class="eyebrow">Formación profesional</p><h2 id="training-title">Capacitaciones destacadas</h2></div>
     <div class="training__featured">
-        <article class="training-feature training-feature--main"><p class="label">Presencial · 6 meses</p><h3>Cuidados del adulto mayor</h3><p>Formación orientada al cuidado integral, acompañamiento y atención de personas mayores.</p><a routerLink="/capacitaciones/cuidados-adulto-mayor">Ver capacitación</a></article>
-        <article class="training-feature"><p class="label">Presencial · 12 meses</p><h3>Acompañante terapéutico</h3><p>Formación orientada al acompañamiento de personas que requieren apoyo terapéutico, social y cotidiano.</p><a routerLink="/capacitaciones/acompanante-terapeutico">Ver capacitación</a></article>
-        <article class="training-feature"><p class="label">Presencial · 4 meses</p><h3>Cuidados paliativos</h3><p>Formación para brindar cuidado, contención y acompañamiento a personas con enfermedades avanzadas y a sus familias.</p><a routerLink="/capacitaciones/cuidados-paliativos">Ver capacitación</a></article>
+        @for (item of cursos; track item.slug; let first = $first) {
+        <article class="training-feature" [class.training-feature--main]="first"><p class="label">{{ item.modalidad }} · {{ item.duracion }}</p><h3>{{ item.titulo }}</h3><p>{{ item.descripcion }}</p><a [routerLink]="['/capacitaciones',item.slug]">Ver capacitación</a></article>
+        } @empty { <p>Próximamente nuevas capacitaciones.</p> }
     </div>
     <div class="training__actions"><a class="button button--primary training__button" routerLink="/capacitaciones">Ver todas las capacitaciones <svg class="button__arrow" aria-hidden="true" viewBox="0 0 32 18" focusable="false"><path d="M2 9H28M21 2L28 9L21 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
 </section>
@@ -70,11 +70,9 @@
 <section class="section services" id="servicios" aria-labelledby="services-title">
     <div class="section__head section__head--split"><div><p class="eyebrow">Atención y consultorio</p><h2 id="services-title">Servicios</h2></div><p>Prestaciones pensadas para acompañar necesidades de salud en domicilio y en consultorio.</p></div>
     <div class="services__grid">
-        <article class="service-card"><p class="label">Atención domiciliaria</p><h3>Asistencia domiciliaria</h3><a class="service-card__link" routerLink="/servicios">Ver servicio</a></article>
-        <article class="service-card"><p class="label">Atención domiciliaria</p><h3>Enfermería domiciliaria</h3><a class="service-card__link" routerLink="/servicios">Ver servicio</a></article>
-        <article class="service-card"><p class="label">Atención domiciliaria</p><h3>Acompañante terapéutico</h3><a class="service-card__link" routerLink="/servicios">Ver servicio</a></article>
-        <article class="service-card"><p class="label">Atención domiciliaria</p><h3>Cuidados del adulto mayor domiciliario</h3><a class="service-card__link" routerLink="/servicios">Ver servicio</a></article>
-        <article class="service-card"><p class="label">En consultorio</p><h3>Odontología</h3><a class="service-card__link" routerLink="/servicios">Ver servicio</a></article>
+        @for (item of servicios; track item.id) {
+        <article class="service-card"><p class="label">{{ item.modalidad === 'Domicilio' ? 'Atención domiciliaria' : 'En consultorio' }}</p><h3>{{ item.nombre }}</h3><a class="service-card__link" routerLink="/servicios">Ver servicio</a></article>
+        } @empty { <p>Consultá nuestros servicios.</p> }
     </div>
     <div class="services__actions"><a class="button button--primary services__button" routerLink="/servicios">Más servicios <svg class="button__arrow" aria-hidden="true" viewBox="0 0 32 18" focusable="false"><path d="M2 9H28M21 2L28 9L21 16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg></a></div>
 </section>
@@ -83,7 +81,7 @@
 
 <section class="section news" aria-labelledby="news-title">
     <div class="section__head"><p class="eyebrow">Actualidad</p><h2 id="news-title">Novedades</h2></div>
-    <div class="news__list"><article><p class="label">Cursos</p><h3>Apertura de nuevas inscripciones</h3><p>Próximamente se publicará el calendario de capacitaciones disponibles.</p></article><article><p class="label">Actividades</p><h3>Encuentros comunitarios</h3><p>Espacios de intercambio y actualización con temáticas del cuidado cotidiano.</p></article><article><p class="label">Comunidad</p><h3>Agenda de atención semanal</h3><p>Información temporal para organizar consultas, servicios y turnos.</p></article></div>
+    <div class="news__list">@for (item of novedades; track item.id) { <article><p class="label">{{ item.category }}</p><h3>{{ item.title }}</h3><p>{{ item.description }}</p></article> } @empty { <p>Próximamente nuevas publicaciones.</p> }</div>
 </section>
 
 <section class="section location" id="ubicacion" aria-labelledby="location-title">

@@ -7,18 +7,20 @@
     </div>
   </section>
 
+  @if (featured; as destacado) {
   <section class="section featured-news" aria-labelledby="featured-title">
     <article class="featured-card">
       <div class="featured-card__visual" aria-hidden="true"></div>
       <div class="featured-card__copy">
-        <p class="label">{{ featured.category }} · {{ featured.date }}</p>
-        <h2 id="featured-title">{{ featured.title }}</h2>
-        <p>{{ featured.description }}</p>
-        <button type="button" (click)="openNews(featured)">Leer más</button>
+        <p class="label">{{ destacado.category }} · {{ destacado.date }}</p>
+        <h2 id="featured-title">{{ destacado.title }}</h2>
+        <p>{{ destacado.description }}</p>
+        <button type="button" (click)="openNews(destacado)">Leer más</button>
       </div>
     </article>
   </section>
 
+  }
   <section class="section latest-news" aria-labelledby="latest-title">
     <div class="section__head">
       <p class="eyebrow">Publicaciones</p>
@@ -32,7 +34,7 @@
     </div>
 
     <div class="news-grid">
-      @for (item of filteredNews; track item.title) {
+      @for (item of filteredNews; track item.id) {
         <article class="news-card">
           <div class="news-card__visual" aria-hidden="true"></div>
           <p class="label">{{ item.category }} · {{ item.date }}</p>
@@ -40,7 +42,7 @@
           <p>{{ item.description }}</p>
           <button type="button" (click)="openNews(item)">Leer más</button>
         </article>
-      }
+      } @empty { <p>No hay novedades para mostrar.</p> }
     </div>
 
     @if (selectedNews) {

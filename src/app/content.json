@@ -1,0 +1,413 @@
+{
+  "novedades": [
+    {
+      "category": "Capacitaciones",
+      "date": "Próximamente",
+      "title": "Nuevas propuestas de formación",
+      "description": "Estamos preparando nuevas capacitaciones orientadas al cuidado, el acompañamiento y la atención integral.",
+      "body": "Contenido ampliado temporal. Este espacio se reemplazará cuando se confirme la información completa de la publicación.",
+      "id": "novedad-1",
+      "activo": true,
+      "destacado": true
+    },
+    {
+      "category": "Capacitaciones",
+      "date": "Próximamente",
+      "title": "Inscripciones a nuevas capacitaciones",
+      "description": "En breve se publicarán fechas, horarios y modalidades de las próximas propuestas formativas.",
+      "body": "Contenido ampliado temporal sobre próximas inscripciones, fechas y modalidad de cursada.",
+      "id": "novedad-2",
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "category": "Servicios",
+      "date": "Próximamente",
+      "title": "Nuevos servicios disponibles",
+      "description": "Se ampliará la información sobre atención domiciliaria y servicios en consultorio.",
+      "body": "Contenido ampliado temporal sobre servicios disponibles y canales de consulta.",
+      "id": "novedad-3",
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "category": "Actividades",
+      "date": "Próximamente",
+      "title": "Encuentros para la comunidad",
+      "description": "Estamos organizando actividades informativas y espacios de acompañamiento.",
+      "body": "Contenido ampliado temporal sobre actividades comunitarias y espacios informativos.",
+      "id": "novedad-4",
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "category": "Comunicados",
+      "date": "Próximamente",
+      "title": "Información institucional",
+      "description": "Este espacio reunirá anuncios y actualizaciones importantes de Acompañar Salud.",
+      "body": "Contenido ampliado temporal para comunicados y novedades institucionales.",
+      "id": "novedad-5",
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "category": "Capacitaciones",
+      "date": "Próximamente",
+      "title": "Materiales y contenidos de cursada",
+      "description": "Se publicará información sobre programas, módulos y recursos de cada capacitación.",
+      "body": "Contenido ampliado temporal sobre materiales, módulos y recursos de cursada.",
+      "id": "novedad-6",
+      "activo": true,
+      "destacado": false
+    },
+    {
+      "category": "Servicios",
+      "date": "Próximamente",
+      "title": "Orientación para elegir un servicio",
+      "description": "Se incorporarán guías breves para ayudar a identificar la atención más adecuada.",
+      "body": "Contenido ampliado temporal con criterios generales para orientar la consulta inicial.",
+      "id": "novedad-7",
+      "activo": true,
+      "destacado": false
+    }
+  ],
+  "cursos": [
+    {
+      "slug": "cuidados-adulto-mayor",
+      "duracion": "6 meses",
+      "modalidad": "Presencial",
+      "certificado": "Si",
+      "cargaHoraria": "2 horas semanales",
+      "descripcion": "Formación orientada al cuidado integral, acompañamiento y atención de personas mayores.",
+      "salidaLaboral": [
+        "Residencias geriátricas",
+        "Centros de día",
+        "Instituciones de salud",
+        "Atención domiciliaria",
+        "Cuidado particular"
+      ],
+      "plan": "Plan de estudios en X módulos",
+      "titulo": "Cuidados del adulto mayor",
+      "imagen": "Cuidadosadultomayor.png",
+      "precio": "A confirmar",
+      "horarios": "A confirmar",
+      "lugar": "A confirmar",
+      "modulos": [
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar."
+      ],
+      "activo": true,
+      "destacado": true
+    },
+    {
+      "slug": "acompanante-terapeutico",
+      "duracion": "12 meses",
+      "modalidad": "Presencial",
+      "certificado": "Si",
+      "cargaHoraria": "2 horas semanales",
+      "descripcion": "Formación orientada al acompañamiento de personas que requieren apoyo terapéutico, social y cotidiano.",
+      "salidaLaboral": [
+        "Domicilios particulares",
+        "Instituciones de salud",
+        "Centros terapéuticos",
+        "Instituciones educativas",
+        "Residencias y centros de día",
+        "Equipos interdisciplinarios"
+      ],
+      "plan": "Plan de estudios en X módulos",
+      "titulo": "Acompañante terapéutico",
+      "imagen": "asistterapeutico.png",
+      "precio": "A confirmar",
+      "horarios": "A confirmar",
+      "lugar": "A confirmar",
+      "modulos": [
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar."
+      ],
+      "activo": true,
+      "destacado": true
+    },
+    {
+      "slug": "cuidados-paliativos",
+      "duracion": "4 meses",
+      "modalidad": "Presencial",
+      "certificado": "Si",
+      "cargaHoraria": "2 horas semanales",
+      "descripcion": "Formación para brindar cuidado, contención y acompañamiento a personas con enfermedades avanzadas y a sus familias.",
+      "salidaLaboral": [
+        "Atención domiciliaria",
+        "Clínicas y sanatorios",
+        "Hospitales",
+        "Residencias",
+        "Equipos de cuidados paliativos",
+        "Instituciones de atención prolongada"
+      ],
+      "plan": "Plan de estudios en X módulos",
+      "titulo": "Cuidados paliativos",
+      "imagen": "cuidadopaliativo.png",
+      "precio": "A confirmar",
+      "horarios": "A confirmar",
+      "lugar": "A confirmar",
+      "modulos": [
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar.",
+        "Contenido del módulo pendiente de confirmar."
+      ],
+      "activo": true,
+      "destacado": true
+    }
+  ],
+  "servicios": [
+    {
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "nombre": "Asistencia domiciliaria",
+      "descripcion": "Atención integral en el hogar para personas que requieren seguimiento y cuidados continuos.",
+      "destacado": true,
+      "id": "servicio-1",
+      "activo": true
+    },
+    {
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "nombre": "Enfermería domiciliaria",
+      "descripcion": "Cuidados de enfermería en domicilio según indicación y necesidad del paciente.",
+      "destacado": true,
+      "id": "servicio-2",
+      "activo": true
+    },
+    {
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "nombre": "Acompañante terapéutico",
+      "descripcion": "Acompañamiento personalizado para favorecer la autonomía, la inclusión y la continuidad del tratamiento.",
+      "destacado": true,
+      "id": "servicio-3",
+      "activo": true
+    },
+    {
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "nombre": "Cuidados del adulto mayor domiciliario",
+      "descripcion": "Asistencia y acompañamiento cotidiano orientado al bienestar y la seguridad de la persona mayor.",
+      "destacado": true,
+      "id": "servicio-4",
+      "activo": true
+    },
+    {
+      "nombre": "Visita y evaluación médica",
+      "descripcion": "Evaluación profesional en el domicilio.",
+      "modalidad": "Domicilio",
+      "categoria": "Atención médica",
+      "destacado": false,
+      "id": "servicio-5",
+      "activo": true
+    },
+    {
+      "nombre": "Seguimiento clínico",
+      "descripcion": "Control y orientación para personas con enfermedades crónicas o en recuperación.",
+      "modalidad": "Domicilio",
+      "categoria": "Atención médica",
+      "destacado": false,
+      "id": "servicio-6",
+      "activo": true
+    },
+    {
+      "nombre": "Cuidados paliativos",
+      "descripcion": "Atención centrada en el alivio de síntomas y el acompañamiento.",
+      "modalidad": "Domicilio",
+      "categoria": "Atención médica",
+      "destacado": false,
+      "id": "servicio-7",
+      "activo": true
+    },
+    {
+      "nombre": "Medicación e inyectables",
+      "descripcion": "Administración de medicamentos según prescripción.",
+      "modalidad": "Domicilio",
+      "categoria": "Enfermería profesional",
+      "destacado": false,
+      "id": "servicio-8",
+      "activo": true
+    },
+    {
+      "nombre": "Sueros y cuidados de sondas",
+      "descripcion": "Prácticas y seguimiento realizados por personal habilitado.",
+      "modalidad": "Domicilio",
+      "categoria": "Enfermería profesional",
+      "destacado": false,
+      "id": "servicio-9",
+      "activo": true
+    },
+    {
+      "nombre": "Curación de heridas",
+      "descripcion": "Curaciones y cuidado posterior a intervenciones.",
+      "modalidad": "Domicilio",
+      "categoria": "Enfermería profesional",
+      "destacado": false,
+      "id": "servicio-10",
+      "activo": true
+    },
+    {
+      "nombre": "Controles",
+      "descripcion": "Signos vitales y glucemia.",
+      "modalidad": "Domicilio",
+      "categoria": "Enfermería profesional",
+      "destacado": false,
+      "id": "servicio-11",
+      "activo": true
+    },
+    {
+      "nombre": "Otros cuidados",
+      "descripcion": "Toma de muestras, nebulizaciones e higiene en cama, según indicación.",
+      "modalidad": "Domicilio",
+      "categoria": "Enfermería profesional",
+      "destacado": false,
+      "id": "servicio-12",
+      "activo": true
+    },
+    {
+      "nombre": "Kinesiología y fisioterapia",
+      "descripcion": "Rehabilitación motora y respiratoria, según valoración.",
+      "modalidad": "Domicilio",
+      "categoria": "Rehabilitación",
+      "destacado": false,
+      "id": "servicio-13",
+      "activo": true
+    },
+    {
+      "nombre": "Terapia ocupacional",
+      "descripcion": "Apoyo para realizar actividades cotidianas con mayor autonomía.",
+      "modalidad": "Domicilio",
+      "categoria": "Rehabilitación",
+      "destacado": false,
+      "id": "servicio-14",
+      "activo": true
+    },
+    {
+      "nombre": "Psicología",
+      "descripcion": "Acompañamiento emocional para pacientes y familias.",
+      "modalidad": "Domicilio",
+      "categoria": "Salud integral",
+      "destacado": false,
+      "id": "servicio-15",
+      "activo": true
+    },
+    {
+      "nombre": "Nutrición",
+      "descripcion": "Orientación nutricional, incluida la alimentación oral o por sonda.",
+      "modalidad": "Domicilio",
+      "categoria": "Salud integral",
+      "destacado": false,
+      "id": "servicio-16",
+      "activo": true
+    },
+    {
+      "nombre": "Fonoaudiología",
+      "descripcion": "Evaluación y atención de dificultades de comunicación o deglución.",
+      "modalidad": "Domicilio",
+      "categoria": "Salud integral",
+      "destacado": false,
+      "id": "servicio-17",
+      "activo": true
+    },
+    {
+      "nombre": "Higiene y cuidado personal",
+      "descripcion": "Asistencia en aseo, vestido y movilización.",
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "destacado": false,
+      "id": "servicio-18",
+      "activo": true
+    },
+    {
+      "nombre": "Acompañamiento",
+      "descripcion": "Apoyo en rutinas y asistencia a controles médicos.",
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "destacado": false,
+      "id": "servicio-19",
+      "activo": true
+    },
+    {
+      "nombre": "Apoyo a cuidadores",
+      "descripcion": "Visitas de apoyo para aliviar las tareas del cuidador principal.",
+      "modalidad": "Domicilio",
+      "categoria": "Asistencia y acompañamiento",
+      "destacado": false,
+      "id": "servicio-20",
+      "activo": true
+    },
+    {
+      "nombre": "Enfermedades crónicas",
+      "descripcion": "Seguimiento y educación para el autocuidado.",
+      "modalidad": "Domicilio",
+      "categoria": "Cuidados especializados",
+      "destacado": false,
+      "id": "servicio-21",
+      "activo": true
+    },
+    {
+      "nombre": "Soporte respiratorio",
+      "descripcion": "Cuidados asociados a oxigenoterapia u otros soportes indicados.",
+      "modalidad": "Domicilio",
+      "categoria": "Cuidados especializados",
+      "destacado": false,
+      "id": "servicio-22",
+      "activo": true
+    },
+    {
+      "nombre": "Alimentación enteral",
+      "descripcion": "Cuidados vinculados a sondas o gastrostomía.",
+      "modalidad": "Domicilio",
+      "categoria": "Cuidados especializados",
+      "destacado": false,
+      "id": "servicio-23",
+      "activo": true
+    },
+    {
+      "modalidad": "Consultorio",
+      "categoria": "Consultorio",
+      "nombre": "Odontología",
+      "descripcion": "Evaluación y atención odontológica presencial.",
+      "destacado": true,
+      "id": "servicio-24",
+      "activo": true
+    },
+    {
+      "modalidad": "Consultorio",
+      "categoria": "Consultorio",
+      "nombre": "Podología del pie diabético",
+      "descripcion": "Atención podológica en consultorio según evaluación profesional.",
+      "destacado": false,
+      "id": "servicio-25",
+      "activo": true
+    },
+    {
+      "modalidad": "Consultorio",
+      "categoria": "Consultorio",
+      "nombre": "Clínica médica",
+      "descripcion": "Consulta médica presencial según disponibilidad.",
+      "destacado": false,
+      "id": "servicio-26",
+      "activo": true
+    },
+    {
+      "modalidad": "Consultorio",
+      "categoria": "Consultorio",
+      "nombre": "Gastroenterología",
+      "descripcion": "Atención presencial en el área de gastroenterología.",
+      "destacado": false,
+      "id": "servicio-27",
+      "activo": true
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 @if (capacitacion) {
   <section class="detalle-page">
     <header class="detalle-hero" [style.--hero-img]="heroImage" [style.--hero-pos]="heroPosition">
-      <h1>{{ capacitacion.nombre }}</h1>
+      <h1>{{ capacitacion.titulo }}</h1>
     </header>
 
     <div class="detalle-layout">
@@ -19,12 +19,12 @@
           <div class="facts" aria-label="Datos de la capacitación">
             <span><fa-icon class="fact-icon" [icon]="calendarIcon" aria-hidden="true"></fa-icon><span><strong>Duración</strong>{{ capacitacion.duracion }}</span></span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 0 0-12 0c0 5.8 6 11 6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg><span><strong>Modalidad</strong>{{ capacitacion.modalidad }}</span></span>
-            <span><fa-icon class="fact-icon" [icon]="awardIcon" aria-hidden="true"></fa-icon><span><strong>Certificado</strong></span></span>
+            <span><fa-icon class="fact-icon" [icon]="awardIcon" aria-hidden="true"></fa-icon><span><strong>Certificado</strong>{{ capacitacion.certificado }}</span></span>
             <span><fa-icon class="fact-icon" [icon]="clockIcon" aria-hidden="true"></fa-icon><span><strong>Carga horaria</strong>{{ capacitacion.cargaHoraria }}</span></span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M17 7.5c-.8-.9-2-1.5-3.6-1.5-2 0-3.4 1-3.4 2.5 0 4 7 1.7 7 5.7 0 1.6-1.4 2.8-3.7 2.8-1.7 0-3.1-.6-4.1-1.7"></path></svg><span><strong>Precio</strong>A confirmar</span></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M17 7.5c-.8-.9-2-1.5-3.6-1.5-2 0-3.4 1-3.4 2.5 0 4 7 1.7 7 5.7 0 1.6-1.4 2.8-3.7 2.8-1.7 0-3.1-.6-4.1-1.7"></path></svg><span><strong>Precio</strong>{{ capacitacion.precio }}</span></span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M8 3v4M16 3v4M4 10h16"></path></svg><span><strong>Incorporación inmediata</strong><small>Una vez realizada la inscripción, comenzás en la próxima clase correspondiente.</small></span></span>
-            <span><fa-icon class="fact-icon" [icon]="clockIcon" aria-hidden="true"></fa-icon><span><strong>Días y horarios</strong>A confirmar</span></span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 0 0-12 0c0 5.8 6 11 6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg><span><strong>Lugar</strong>A confirmar</span></span>
+            <span><fa-icon class="fact-icon" [icon]="clockIcon" aria-hidden="true"></fa-icon><span><strong>Días y horarios</strong>{{ capacitacion.horarios }}</span></span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 0 0-12 0c0 5.8 6 11 6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg><span><strong>Lugar</strong>{{ capacitacion.lugar }}</span></span>
           </div>
 
           <div class="course-overview__block">
@@ -43,15 +43,15 @@
             </div>
 
             <div class="accordion">
-              @for (module of modules; track module) {
+              @for (module of modules; track $index) {
                 <div class="accordion__item">
-                  <button type="button" class="accordion__button" [attr.aria-expanded]="openPanel === 'module-' + module" (click)="togglePanel('module-' + module)">
-                    <span>MÓDULO {{ module }}</span>
-                    <fa-icon [icon]="openPanel === 'module-' + module ? upIcon : downIcon" aria-hidden="true"></fa-icon>
+                  <button type="button" class="accordion__button" [attr.aria-expanded]="openPanel === 'module-' + ($index + 1)" (click)="togglePanel('module-' + ($index + 1))">
+                    <span>MÓDULO {{ $index + 1 }}</span>
+                    <fa-icon [icon]="openPanel === 'module-' + ($index + 1) ? upIcon : downIcon" aria-hidden="true"></fa-icon>
                   </button>
-                  @if (openPanel === 'module-' + module) {
+                  @if (openPanel === 'module-' + ($index + 1)) {
                     <div class="accordion__body">
-                      <p>Contenido del módulo pendiente de confirmar.</p>
+                      <p>{{ module }}</p>
                     </div>
                   }
                 </div>
@@ -64,7 +64,7 @@
                 </button>
                 @if (openPanel === 'general') {
                   <div class="accordion__body">
-                    <p>Haz <a href="#" (click)="$event.preventDefault()">CLICK AQUÍ</a> para ver la carpeta del curso {{ carpetaCurso }}.</p>
+                    <p>{{ capacitacion.plan }}</p>
                   </div>
                 }
               </div>
@@ -97,11 +97,9 @@
             <textarea name="mensaje" placeholder="Mensaje" rows="6" required></textarea>
           </label>
 
-          <div class="captcha-placeholder" aria-label="Captcha pendiente de integración">
-            Captcha pendiente de integración
-          </div>
+          <p>La consulta se prepara en WhatsApp; no se guarda en esta web. Evitá incluir datos sensibles.</p>
 
-          <button class="adulto-form__submit" type="submit">ENVIAR</button>
+          <button class="adulto-form__submit" type="submit">PREPARAR CONSULTA</button>
 
           @if (formMessage) {
             <p class="form-message" role="status">{{ formMessage }}</p>
