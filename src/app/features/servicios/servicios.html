@@ -40,7 +40,7 @@
         </article>
         <article>
           <img src="assets/media/consultorio/consultorio-podologia.jpeg" alt="Atención de podología en el consultorio de Acompañar Salud" width="780" height="1040" loading="lazy" />
-          <div><p class="label">Consultorio</p><h3>Podología del pie diabético</h3><p>Servicio disponible en consultorio y también en modalidad domiciliaria.</p></div>
+          <div><p class="label">Consultorio</p><h3>Podología del pie diabético</h3><p>Imagen institucional de atención podológica.</p></div>
         </article>
       </div>
     </div>
@@ -55,11 +55,9 @@
       <p>Una selección de prestaciones frecuentes para orientar la primera consulta.</p>
     </div>
     <div class="featured-services__grid">
-      <article><p class="label">Atención domiciliaria</p><h3>Asistencia domiciliaria</h3><p>Atención integral en el hogar para personas que requieren seguimiento y cuidados continuos.</p><a href="#todos-servicios">Ver servicio</a></article>
-      <article><p class="label">Atención domiciliaria</p><h3>Enfermería domiciliaria</h3><p>Cuidados de enfermería en domicilio según indicación y necesidad del paciente.</p><a href="#todos-servicios">Ver servicio</a></article>
-      <article><p class="label">Atención domiciliaria</p><h3>Acompañante terapéutico</h3><p>Acompañamiento personalizado para favorecer la autonomía, la inclusión y la continuidad del tratamiento.</p><a href="#todos-servicios">Ver servicio</a></article>
-      <article><p class="label">Atención domiciliaria</p><h3>Cuidados del adulto mayor domiciliario</h3><p>Asistencia y acompañamiento cotidiano orientado al bienestar y la seguridad de la persona mayor.</p><a href="#todos-servicios">Ver servicio</a></article>
-      <article><p class="label">En consultorio</p><h3>Odontología</h3><p>Atención odontológica en consultorio para evaluación, prevención y tratamiento.</p><a href="#todos-servicios">Ver servicio</a></article>
+      @for (item of destacados; track item.id) {
+        <article><p class="label">{{ item.modalidad === 'Domicilio' ? 'Atención domiciliaria' : 'En consultorio' }}</p><h3>{{ item.nombre }}</h3><p>{{ item.descripcion }}</p><a href="#todos-servicios">Ver servicio</a></article>
+      } @empty { <p>No hay servicios destacados.</p> }
     </div>
   </section>
 
@@ -94,10 +92,9 @@
     <div class="service-group">
       <h3>Atención en consultorio</h3>
       <div class="all-services__grid">
-        <article><p class="label">Consultorio</p><h4>Odontología</h4><p>Evaluación y atención odontológica presencial.</p><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Consultar</a></article>
-        <article><p class="label">Consultorio</p><h4>Podología del pie diabético</h4><p>Atención podológica en consultorio según evaluación profesional.</p><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Consultar</a></article>
-        <article><p class="label">Consultorio</p><h4>Clínica médica</h4><p>Consulta médica presencial según disponibilidad.</p><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Consultar</a></article>
-        <article><p class="label">Consultorio</p><h4>Gastroenterología</h4><p>Atención presencial en el área de gastroenterología.</p><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Consultar</a></article>
+        @for (item of consultorio; track item.id) {
+          <article><p class="label">Consultorio</p><h4>{{ item.nombre }}</h4><p>{{ item.descripcion }}</p><a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">Consultar</a></article>
+        } @empty { <p>Consultá disponibilidad por WhatsApp.</p> }
       </div>
     </div>
   </section>

@@ -9,7 +9,7 @@
     @for (capacitacion of capacitaciones; track capacitacion.slug) {
       <article class="capacitacion-card">
         <div class="capacitacion-card__image">
-          <img [src]="capacitacion.imagen" [alt]="capacitacion.titulo" />
+          <img [src]="imagenCurso(capacitacion.imagen)" [alt]="capacitacion.titulo" />
         </div>
 
         <div class="capacitacion-card__body">
@@ -18,7 +18,7 @@
           <div class="capacitacion-card__tags" aria-label="Datos principales">
             <span><fa-icon class="tag-icon" [icon]="calendarIcon" aria-hidden="true"></fa-icon>{{ capacitacion.duracion }}</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 0 0-12 0c0 5.8 6 11 6 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg>{{ capacitacion.modalidad }}</span>
-            <span><fa-icon class="tag-icon" [icon]="awardIcon" aria-hidden="true"></fa-icon>Certificado</span>
+            <span><fa-icon class="tag-icon" [icon]="awardIcon" aria-hidden="true"></fa-icon>Certificado: {{ capacitacion.certificado }}</span>
             <span><fa-icon class="tag-icon" [icon]="clockIcon" aria-hidden="true"></fa-icon>{{ capacitacion.cargaHoraria }}</span>
           </div>
 
@@ -38,6 +38,6 @@
           <a class="capacitacion-card__button" [routerLink]="['/capacitaciones', capacitacion.slug]">Mas informacion</a>
         </div>
       </article>
-    }
+    } @empty { <p>No hay capacitaciones disponibles actualmente.</p> }
   </div>
 </section>

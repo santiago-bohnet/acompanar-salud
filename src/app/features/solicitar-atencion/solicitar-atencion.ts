@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CATEGORIAS_DOMICILIARIAS } from '../servicios/catalogo-domiciliario';
+import { servicios } from '../../content';
 
 @Component({
   selector: 'app-solicitar-atencion',
@@ -33,7 +33,7 @@ import { CATEGORIAS_DOMICILIARIAS } from '../servicios/catalogo-domiciliario';
             </div>
             <div class="field">
               <label for="modalidad">Modalidad *</label>
-              <select id="modalidad" name="modalidad" required [(ngModel)]="modalidad">
+              <select id="modalidad" name="modalidad" required [(ngModel)]="modalidad" (ngModelChange)="servicio = ''">
                 <option value="Domicilio">Atención domiciliaria</option>
                 <option value="Consultorio">Atención en consultorio</option>
               </select>
@@ -42,12 +42,8 @@ import { CATEGORIAS_DOMICILIARIAS } from '../servicios/catalogo-domiciliario';
               <label for="servicio">Servicio de interés *</label>
               <select id="servicio" name="servicio" required [(ngModel)]="servicio">
                 <option value="">Elegí un servicio</option>
-                @for (categoria of categorias; track categoria.titulo) {
-                  <optgroup [label]="categoria.titulo">
-                    @for (item of categoria.prestaciones; track item.nombre) {
-                      <option [value]="item.nombre">{{ item.nombre }}</option>
-                    }
-                  </optgroup>
+                @for (item of serviciosDisponibles; track item.id) {
+                  <option [value]="item.nombre">{{ item.nombre }}</option>
                 }
                 <option value="Consulta general">No sé qué servicio necesito</option>
               </select>
@@ -86,7 +82,7 @@ import { CATEGORIAS_DOMICILIARIAS } from '../servicios/catalogo-domiciliario';
   `]
 })
 export class SolicitarAtencion {
-  readonly categorias = CATEGORIAS_DOMICILIARIAS;
+  get serviciosDisponibles() { return servicios.filter(item => item.modalidad === this.modalidad); }
   nombre = '';
   localidad = '';
   modalidad = 'Domicilio';
