@@ -116,7 +116,7 @@ $('edit-form').onsubmit=e=>{
 };
 $('login-form').onsubmit=async e=>{
   e.preventDefault();if(busy)return;token=$('token').value.trim();$('token').value='';
-  if(!token.startsWith('github_pat_')){token='';$('token-help').open=true;status('Usá una clave de acceso granular de GitHub (github_pat_…).',true);return;}
+  if(!/^github_pat_\S+$/.test(token)){token='';$('token-help').open=true;status('Pegá la clave de acceso granular completa de GitHub (github_pat_…), sin espacios internos.',true);return;}
   busy=true;$('connect').disabled=true;status('Conectando con GitHub…');
   try{await load();$('login').hidden=true;$('dashboard').hidden=false;status('Contenido cargado. Ya podés editar.');}
   catch(error){token='';status(error.message,true);}

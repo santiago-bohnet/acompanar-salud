@@ -34,6 +34,18 @@ for (const [status, message] of [[403, /Contents: Read and write/], [404, /archi
   });
 }
 
+for (const value of [' github_pat_ ', 'github_pat_fic ticio']) {
+  test(`la clave incompleta o con espacios "${value}" abre la ayuda sin hacer solicitudes`, async () => {
+    const { elements, document, context, requestCount } = setup(401);
+    document.getElementById('token').value = value;
+    await elements['login-form'].onsubmit({ preventDefault() {} });
+    assert.equal(requestCount(), 0);
+    assert.equal(elements.token.value, '');
+    assert.equal(runInNewContext('token', context), '');
+    assert.equal(elements['token-help'].open, true);
+  });
+}
+
 test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave', async () => {
   const { elements, document, context, requestCount } = setup(401);
   document.getElementById('token').value = 'formato_ficticio';
