@@ -6,6 +6,7 @@
 - No se solicitan diagnósticos, recetas, DNI ni otra información clínica en el formulario público.
 - El catálogo vive en `src/app/content.json`. El esquema inicial conserva el ID del catálogo en `servicios.id_publico` y usa el ID numérico interno para vincular consultas. Un mismo nombre y categoría pueden ofrecerse en ambas modalidades.
 - Ejecutá `node --test tests/catalogo.test.cjs` para comparar el catálogo y ejemplos ficticios con las declaraciones SQL sin conectarte a MySQL.
+- Para probar las claves únicas en una instancia local descartable de MySQL 8.0.16 o posterior, abrí el cliente `mysql` desde la raíz del repo y ejecutá `SOURCE database/esquema-inicial.sql` y luego `SOURCE tests/servicios.mysql.sql`. Verificá que no haya errores y que los tres casos devuelvan `correcto = 1`. Los registros ficticios solo se insertan en tablas temporales.
 - El archivo `database/esquema-inicial.sql` es solo la base de diseño para MySQL: **no está desplegado ni conectado**.
 
 ## Para habilitar solicitudes almacenadas
