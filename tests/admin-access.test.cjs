@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
-test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave', async () => {
+function setup(status) {
   const elements = {};
   const document = {
     getElementById(id) {
@@ -14,12 +14,31 @@ test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave'
   const context = {
     document,
     window: { addEventListener() {} },
-    fetch: async () => { requests++; return { ok: false, status: 401 }; }
+    fetch: async () => { requests++; return { ok: false, status }; }
   };
   runInNewContext(readFileSync('public/admin/admin.js', 'utf8'), context);
+  return { elements, document, context, requestCount: () => requests };
+}
+
+for (const [status, message] of [[403, /Contents: Read and write/], [404, /archivo.*permiso/]]) {
+  test(`un ${status} al ingresar muestra la guía de permisos y permite reintentar`, async () => {
+    const { elements, document, context, requestCount } = setup(status);
+    document.getElementById('token').value = 'github_pat_ficticio';
+    await elements['login-form'].onsubmit({ preventDefault() {} });
+    assert.equal(requestCount(), 1);
+    assert.equal(elements['token-help'].open, true);
+    assert.match(elements.status.textContent, message);
+    assert.equal(elements.token.value, '');
+    assert.equal(runInNewContext('token', context), '');
+    assert.equal(elements.connect.disabled, false);
+  });
+}
+
+test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave', async () => {
+  const { elements, document, context, requestCount } = setup(401);
   document.getElementById('token').value = 'formato_ficticio';
   await elements['login-form'].onsubmit({ preventDefault() {} });
-  assert.equal(requests, 0);
+  assert.equal(requestCount(), 0);
   assert.equal(elements.token.value, '');
   assert.equal(elements['token-help'].open, true);
 
@@ -28,7 +47,7 @@ test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave'
   await elements['login-form'].onsubmit({ preventDefault() {} });
 
   assert.equal(elements.token.value, '');
-  assert.equal(requests, 1);
+  assert.equal(requestCount(), 1);
   assert.equal(elements['token-help'].open, true);
   assert.equal(runInNewContext('token', context), '');
   assert.equal(elements.connect.disabled, false);
