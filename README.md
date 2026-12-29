@@ -44,6 +44,17 @@ To execute unit tests with the [Karma](https://karma-runner.github.io) test runn
 ng test
 ```
 
+## Pruebas de imágenes del panel
+
+Desde la raíz, ejecutá `npm run test:admin-images` con Node.js y un navegador Chromium instalado.
+Por defecto se usa Microsoft Edge en Windows. Para usar otro ejecutable, definí
+`CHROME_BIN` con su ruta completa.
+
+El comando ejecuta primero las pruebas unitarias y luego abre el panel en un
+perfil temporal dentro de `tests/`. Con un curso ficticio, comprueba que una URL
+inválida conserva el formulario y que corregirla permite guardar el borrador
+sin publicar ni iniciar sesión.
+
 ## Running end-to-end tests
 
 For end-to-end (e2e) testing, run:
