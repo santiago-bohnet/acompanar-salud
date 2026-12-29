@@ -10,16 +10,26 @@ test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave'
       return elements[id] ??= { classList: { toggle() {} } };
     }
   };
+  let requests = 0;
   const context = {
     document,
     window: { addEventListener() {} },
-    fetch: async () => ({ ok: false, status: 401 })
+    fetch: async () => { requests++; return { ok: false, status: 401 }; }
   };
   runInNewContext(readFileSync('public/admin/admin.js', 'utf8'), context);
-  document.getElementById('token').value = 'github_pat_ficticio';
+  document.getElementById('token').value = 'formato_ficticio';
+  await elements['login-form'].onsubmit({ preventDefault() {} });
+  assert.equal(requests, 0);
+  assert.equal(elements.token.value, '');
+  assert.equal(elements['token-help'].open, true);
+
+  elements['token-help'].open = false;
+  elements.token.value = 'github_pat_ficticio';
   await elements['login-form'].onsubmit({ preventDefault() {} });
 
   assert.equal(elements.token.value, '');
+  assert.equal(requests, 1);
+  assert.equal(elements['token-help'].open, true);
   assert.equal(runInNewContext('token', context), '');
   assert.equal(elements.connect.disabled, false);
   assert.match(elements.status.textContent, /creá otro.*¿Cómo obtengo mi clave\?/);
