@@ -20,6 +20,20 @@ function setup(status) {
   return { elements, document, context, requestCount: () => requests };
 }
 
+test('bloquea la clave durante el ingreso y permite reemplazarla tras un rechazo', async () => {
+  const { elements, document, requestCount } = setup(401);
+  const input = document.getElementById('token');
+  for (const value of ['github_pat_ficticio', 'github_pat_reemplazo']) {
+    input.value = value;
+    const pending = elements['login-form'].onsubmit({ preventDefault() {} });
+    assert.equal(input.disabled, true);
+    assert.equal(input.value, '');
+    await pending;
+    assert.equal(input.disabled, false);
+  }
+  assert.equal(requestCount(), 2);
+});
+
 for (const [status, message] of [[403, /Contents: Read and write/], [404, /archivo.*permiso/]]) {
   test(`un ${status} al ingresar muestra la guía de permisos y permite reintentar`, async () => {
     const { elements, document, context, requestCount } = setup(status);
