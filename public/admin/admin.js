@@ -20,7 +20,14 @@ const dirty = () => data !== null && serialize(data) !== base;
 function status(text='', error=false){ $('status').textContent=text; $('status').classList.toggle('error',error); }
 function encode(text){ let bytes=new TextEncoder().encode(text), binary=''; for(const byte of bytes) binary+=String.fromCharCode(byte); return btoa(binary); }
 function decode(text){ return new TextDecoder().decode(Uint8Array.from(atob(text.replace(/\s/g,'')), ch=>ch.charCodeAt(0))); }
-function validImage(s){ return /^(?:https:\/\/[^\s"'<>]+|[a-zA-Z0-9][a-zA-Z0-9._/-]*\.(?:png|jpe?g|webp|gif|avif))$/i.test(s) && !s.includes('..'); }
+function validImage(s){
+  if(typeof s !== 'string' || s.includes('..') || /[\s"'<>\\]/.test(s)) return false;
+  if(/^https:\/\/[^/?#]/i.test(s)){
+    try { return Boolean(new URL(s).hostname); }
+    catch { return false; }
+  }
+  return /^[a-zA-Z0-9][a-zA-Z0-9._/-]*\.(?:png|jpe?g|webp|gif|avif)$/i.test(s);
+}
 function validate(value){
   if(!value || typeof value!=='object') throw new Error('El archivo de contenidos es inválido.');
   for(const [key,type] of Object.entries(types)){
