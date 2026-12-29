@@ -51,6 +51,9 @@ async function request(url, options={}){
   const response=await fetch(url,{...options,cache:'no-store',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(options.headers||{})}});
   if(!response.ok){
     const messages={401:data ? 'Clave inválida o vencida. Copiá tus cambios pendientes antes de cerrar sesión y volver a ingresar.' : 'Clave inválida o vencida. Revisá que hayas pegado el token completo. Si venció o lo perdiste, creá otro siguiendo «¿Cómo obtengo mi clave?».',403:'GitHub rechazó el acceso. Verificá el permiso Contents: Read and write.',404:'No se encontró el archivo o la clave no tiene permiso para este repositorio.',409:'Otra persona cambió el contenido. No se sobrescribió nada. Recargá y volvé a editar.',422:'GitHub no pudo guardar el cambio. Revisá los permisos o recargá el contenido.',429:'GitHub está limitando solicitudes. Intentá más tarde.'};
+    if(response.status===403 && response.headers?.get('x-ratelimit-remaining')==='0'){
+      throw new Error(messages[429]);
+    }
     if(!data && [401, 403, 404].includes(response.status)) $('token-help').open=true;
     throw new Error(messages[response.status]||'GitHub respondió con error '+response.status+'.');
   }

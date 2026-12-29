@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
-function setup(status) {
+function setup(status, headers = {}) {
   const elements = {};
   const document = {
     getElementById(id) {
@@ -14,11 +14,23 @@ function setup(status) {
   const context = {
     document,
     window: { addEventListener() {} },
-    fetch: async () => { requests++; return { ok: false, status }; }
+    fetch: async () => { requests++; return { ok: false, status, headers: { get: name => headers[name] ?? null } }; }
   };
   runInNewContext(readFileSync('public/admin/admin.js', 'utf8'), context);
   return { elements, document, context, requestCount: () => requests };
 }
+
+test('un 403 sin cuota indica esperar sin sugerir cambios de permisos', async () => {
+  const { elements, document, context } = setup(403, { 'x-ratelimit-remaining': '0' });
+  document.getElementById('token').value = 'github_pat_ficticio';
+  await elements['login-form'].onsubmit({ preventDefault() {} });
+
+  assert.match(elements.status.textContent, /limitando solicitudes.*más tarde/);
+  assert.ok(!elements['token-help']?.open);
+  assert.equal(runInNewContext('token', context), '');
+  assert.equal(elements.connect.disabled, false);
+  assert.equal(elements.token.disabled, false);
+});
 
 test('bloquea la clave durante el ingreso y permite reemplazarla tras un rechazo', async () => {
   const { elements, document, requestCount } = setup(401);
