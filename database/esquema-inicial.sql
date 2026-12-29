@@ -7,14 +7,18 @@ USE acompanar_salud;
 
 CREATE TABLE IF NOT EXISTS servicios (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  id_publico VARCHAR(100) NOT NULL,
+  modalidad ENUM('Domicilio','Consultorio') NOT NULL,
   nombre VARCHAR(130) NOT NULL,
   categoria VARCHAR(100) NOT NULL,
   descripcion TEXT,
   activo BOOLEAN NOT NULL DEFAULT TRUE,
+  destacado BOOLEAN NOT NULL DEFAULT FALSE,
   creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   actualizado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
-  UNIQUE KEY uq_servicio_categoria (nombre, categoria),
+  UNIQUE KEY uq_servicio_publico (id_publico),
+  UNIQUE KEY uq_servicio_categoria (nombre, categoria, modalidad),
   INDEX idx_servicios_activos (activo, categoria)
 ) ENGINE=InnoDB;
 
