@@ -1,0 +1,30 @@
+﻿const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { runInNewContext } = require('node:vm');
+
+test('un 401 al ingresar permite reintentar y explica cómo reemplazar la clave', async () => {
+  const elements = {};
+  const document = {
+    getElementById(id) {
+      return elements[id] ??= { classList: { toggle() {} } };
+    }
+  };
+  const context = {
+    document,
+    window: { addEventListener() {} },
+    fetch: async () => ({ ok: false, status: 401 })
+  };
+  runInNewContext(readFileSync('public/admin/admin.js', 'utf8'), context);
+  document.getElementById('token').value = 'github_pat_ficticio';
+  await elements['login-form'].onsubmit({ preventDefault() {} });
+
+  assert.equal(elements.token.value, '');
+  assert.equal(runInNewContext('token', context), '');
+  assert.equal(elements.connect.disabled, false);
+  assert.match(elements.status.textContent, /creá otro.*¿Cómo obtengo mi clave\?/);
+  assert.doesNotMatch(elements.status.textContent, /cerrá sesión|github_pat_ficticio/i);
+
+  runInNewContext('data = { cursos: [] }', context);
+  await assert.rejects(runInNewContext('request(FILE)', context), /Copiá tus cambios pendientes antes de cerrar sesión/);
+});
