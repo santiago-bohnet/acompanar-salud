@@ -6,6 +6,32 @@ const { servicios } = require('../src/app/content.json');
 const sql = readFileSync('database/esquema-inicial.sql', 'utf8');
 const tabla = sql.match(/CREATE TABLE IF NOT EXISTS servicios \(([\s\S]*?)\) ENGINE/)[1];
 
+test('una consulta rechaza servicios inexistentes y sobrevive a la baja del servicio', t => {
+  const { DatabaseSync } = require('node:sqlite');
+  const db = new DatabaseSync(':memory:', { enableForeignKeyConstraints: true });
+  t.after(() => db.close());
+
+  // SQLite ejecuta la restricción del esquema sobre las columnas involucradas.
+  const consultas = sql.match(/CREATE TABLE IF NOT EXISTS consultas_administrativas \(([\s\S]*?)\) ENGINE/)[1];
+  const columna = consultas.match(/^\s*servicio_id [^,]+/m)[0];
+  const clave = consultas.match(/CONSTRAINT fk_consultas_servicio [^,]+/)[0];
+  assert.match(tabla, /PRIMARY KEY \(id\)/);
+  db.exec(`
+    CREATE TABLE servicios (id INTEGER PRIMARY KEY);
+    CREATE TABLE consultas_administrativas (id INTEGER PRIMARY KEY, ${columna}, ${clave});
+    INSERT INTO servicios VALUES (1), (2);
+  `);
+  const insertar = db.prepare('INSERT INTO consultas_administrativas (id, servicio_id) VALUES (?, ?)');
+  assert.throws(() => insertar.run(3, 99), /FOREIGN KEY constraint failed/);
+  insertar.run(1, 1);
+  insertar.run(2, 2);
+  const referencias = () => db.prepare('SELECT servicio_id FROM consultas_administrativas ORDER BY id')
+    .all().map(fila => fila.servicio_id);
+  assert.deepEqual(referencias(), [1, 2]);
+  db.exec('DELETE FROM servicios WHERE id = 1');
+  assert.deepEqual(referencias(), [null, 2]);
+});
+
 test('el catálogo cabe en las columnas de servicios', () => {
   assert.match(tabla, /modalidad ENUM\('Domicilio','Consultorio'\) NOT NULL/);
   assert.match(tabla, /descripcion TEXT/);
